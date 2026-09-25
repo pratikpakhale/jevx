@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+  <!--
+    JevX monogram: an X whose gold stroke hooks into a J. The dark outline under
+    the gold stroke keeps the two strokes apart where they cross.
+  -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a1d21" />
+      <stop offset="1" stop-color="#000" />
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)" />
+  <path d="M38 28 L94 98" stroke="#f5f7fa" stroke-width="14" stroke-linecap="round" />
+  <path d="M92 28 L58 72 C48 86 44 96 34 96 C27 96 24 90 24 84" fill="none" stroke="#000" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M92 28 L58 72 C48 86 44 96 34 96 C27 96 24 90 24 84" fill="none" stroke="#F5B82E" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

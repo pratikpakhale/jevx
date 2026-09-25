@@ -1,0 +1,208 @@
+/*
+ * Everything here is chosen to stay cheap while X scrolls: no filters or transitions on
+ * posts that are only waiting, no :has(), and selectors keyed on attributes JevX sets.
+ */
+
+article[data-jevx] {
+  position: relative;
+}
+
+/* Waiting for a verdict: the post keeps its space but isn't painted; a static placeholder shows instead. */
+article[data-jevx='pending'] {
+  visibility: hidden;
+}
+
+.jevx-ui[data-mode='pending'] {
+  --jevx-skeleton: rgba(113, 118, 123, 0.16);
+  visibility: visible;
+  position: absolute;
+  inset: 12px 16px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20px 20px, var(--jevx-skeleton) 19.5px, transparent 20px) no-repeat,
+    linear-gradient(var(--jevx-skeleton), var(--jevx-skeleton)) 52px 4px / 28% 10px no-repeat,
+    linear-gradient(var(--jevx-skeleton), var(--jevx-skeleton)) 52px 26px / calc(100% - 52px) 10px no-repeat,
+    linear-gradient(var(--jevx-skeleton), var(--jevx-skeleton)) 52px 44px / 55% 10px no-repeat;
+}
+
+/* Blur keeps the post's space until the reader dismisses it; paint containment keeps the blur's repaints inside the post. */
+article[data-jevx='blur'] {
+  contain: paint;
+}
+
+article[data-jevx='blur'] > :not(.jevx-ui) {
+  filter: blur(14px);
+  pointer-events: none;
+  user-select: none;
+}
+
+article[data-jevx='collapse'] > :not(.jevx-ui),
+article[data-jevx='remove'] > :not(.jevx-ui) {
+  display: none !important;
+}
+
+[data-jevx-removed] {
+  display: none !important;
+}
+
+article[data-jevx-hl='border'],
+article[data-jevx-hl='pin'] {
+  box-shadow: inset 0 0 0 2px #d4a017;
+  border-radius: 12px;
+}
+
+.jevx-ui,
+.jevx-hide {
+  font: 13px/1.3 TwitterChirp, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: rgb(113, 118, 123);
+}
+
+.jevx-ui[data-mode='blur'] {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  /* A scrim of its own so the reason reads over any post, on light, dim and dark themes alike. */
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+}
+
+.jevx-ui[data-mode='blur'] .jevx-msg {
+  font-size: 15px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.jevx-ui[data-mode='blur'] .jevx-btn {
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f1419;
+  background: #fff;
+  border-color: #fff;
+}
+
+.jevx-ui[data-mode='blur'] .jevx-btn:hover {
+  color: #fff;
+  background: rgb(29, 155, 240);
+  border-color: rgb(29, 155, 240);
+}
+
+.jevx-ui[data-mode='collapse'] {
+  order: -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  background: rgba(113, 118, 123, 0.08);
+}
+
+/* X shades the post on hover already; stacking our tint on it looks like a stray box. */
+.jevx-ui[data-mode='collapse']:hover {
+  background: transparent;
+}
+
+.jevx-btn {
+  font: inherit;
+}
+
+.jevx-btn,
+.jevx-hide {
+  cursor: pointer;
+  font-size: 12px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid rgba(113, 118, 123, 0.5);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.jevx-btn:hover,
+.jevx-hide:hover {
+  color: rgb(29, 155, 240);
+  border-color: rgb(29, 155, 240);
+}
+
+/* Fixed width so swapping "Hide" for a label never moves X's action bar. */
+.jevx-hide {
+  flex: none;
+  align-self: center;
+  box-sizing: border-box;
+  width: 7.5em;
+  margin-left: 8px;
+  padding: 1px 6px;
+  font-size: 11px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  opacity: 0.55;
+}
+
+.jevx-hide[data-label] {
+  color: #d4a017;
+  border-color: rgba(212, 160, 23, 0.6);
+  opacity: 1;
+}
+
+article:hover .jevx-hide {
+  opacity: 1;
+}
+
+#jevx-tray {
+  position: fixed;
+  right: 20px;
+  bottom: 84px;
+  z-index: 2147483000;
+  font: 13px/1.35 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+#jevx-tray > button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: #d4a017;
+  color: #111;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+#jevx-tray ol {
+  position: absolute;
+  right: 0;
+  bottom: 44px;
+  width: 320px;
+  max-height: 60vh;
+  overflow: auto;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: #fff;
+  color: #0f1419;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+}
+
+#jevx-tray li a {
+  display: block;
+  padding: 8px;
+  border-radius: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+
+#jevx-tray li a:hover {
+  background: rgba(212, 160, 23, 0.15);
+}
+
+#jevx-tray li b {
+  display: block;
+  font-size: 12px;
+  color: rgb(83, 100, 113);
+}
