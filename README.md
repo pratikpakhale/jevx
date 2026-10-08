@@ -4,6 +4,10 @@ A Chrome extension that cleans up your X timeline. You describe what you don't w
 in plain English, and TypeSafe's Jev model checks each post against your rules. You use your
 own API key, and nothing goes through a JevX server.
 
+[![JevX demo: a post hidden by an "ai news" rule on the X timeline](docs/demo-poster.jpg)](docs/demo.mp4)
+
+<sub>Click to watch the demo (1 min).</sub>
+
 ## Features
 
 - **Plain-English rules.** "Written mainly to provoke anger", "Promotes a memecoin", and so on.
